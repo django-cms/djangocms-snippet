@@ -8,30 +8,6 @@ from pathlib import Path
 
 CONFIG_MATRIX = [
     [
-        "python3.10",
-        "Django>=5.2,<6.0",
-        "django-cms>=4.1,<5.0",
-        "py310-django52-cms41.txt",
-    ],
-    [
-        "python3.10",
-        "Django>=5.2,<6.0",
-        "django-cms>=5.0,<5.1.0a1",
-        "py310-django52-cms50.txt",
-    ],
-    [
-        "python3.11",
-        "Django>=5.2,<6.0",
-        "django-cms>=4.1,<5.0",
-        "py311-django52-cms41.txt",
-    ],
-    [
-        "python3.11",
-        "Django>=5.2,<6.0",
-        "django-cms>=5.0,<5.1.0a1",
-        "py311-django52-cms50.txt",
-    ],
-    [
         "python3.12",
         "Django>=5.2,<6.0",
         "django-cms>=4.1,<5.0",
@@ -84,6 +60,30 @@ CONFIG_MATRIX = [
         "Django>=6.0,<6.1",
         "django-cms==5.1.0a1",
         "py313-django60-cms51alpha1.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=5.2,<6.0",
+        "django-cms>=5.0,<5.1.0a1",
+        "py314-django52-cms50.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=5.2,<6.0",
+        "django-cms==5.1.0a1",
+        "py314-django52-cms51alpha1.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=6.0,<6.1",
+        "django-cms>=5.0,<5.1.0a1",
+        "py314-django60-cms50.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=6.0,<6.1",
+        "django-cms==5.1.0a1",
+        "py314-django60-cms51alpha1.txt",
     ],
     [
         "python3.15",

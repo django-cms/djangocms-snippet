@@ -137,9 +137,9 @@ distlib==0.4.4 \
     --hash=sha256:ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d \
     --hash=sha256:cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638
     # via virtualenv
-django==5.2.20 \
-    --hash=sha256:37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57 \
-    --hash=sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0
+django==6.0.11 \
+    --hash=sha256:409d1ecf060c390f3538f782bfdd89c459152f477b530eb0285d1e73d17561ed \
+    --hash=sha256:54959d52de552eca94266c7d1ca5eff780245457432b0e8c4b26d43637bbc04e
     # via
     #   -r requirements.in
     #   django-classy-tags
@@ -149,16 +149,15 @@ django==5.2.20 \
     #   django-sekizai
     #   django-stubs-ext
     #   django-treebeard
-    #   djangocms-admin-style
 django-classy-tags==4.1.0 \
     --hash=sha256:1c784cf1bac49c20a77b8f7d1541867c64076642a160a847ff449588d4e01e55 \
     --hash=sha256:c8d9d1aa2fa6e71c4d866df4dd11d23a69b8d25bbb750b2490a17b161774ee59
     # via
     #   django-cms
     #   django-sekizai
-django-cms==4.1.11 \
-    --hash=sha256:1be4ffeadaf443a1c93893bf7257c15dc3d48586f940de121badaa82242d74b0 \
-    --hash=sha256:4bd7c1ecbfe300ca9984a1b96b07db108a501fa574cca45596ed90c604faef00
+django-cms==5.1.0a1 \
+    --hash=sha256:1ba02cef54384a1ff3bc7bec4bb6ee22a6c997669545b5f29b3107bdcf418ef4 \
+    --hash=sha256:f1702344b493ea817556730856552a9ce9d04c3cc2122c039a54f0c94e9bbff4
     # via
     #   -r requirements.in
     #   djangocms-versioning
@@ -184,10 +183,6 @@ django-treebeard==5.0.2 \
     # via
     #   -r requirements.in
     #   django-cms
-djangocms-admin-style==3.3.1 \
-    --hash=sha256:9b76aafda245205e0a88d57efd5097a96c1a7fcb78d7f3efa50955eb980079de \
-    --hash=sha256:da20de3831f1a1a74de33fe12bbd3865a0027a982878c02aa1d102b1c799d767
-    # via django-cms
 djangocms-versioning==2.8.0 \
     --hash=sha256:4ad9b43692549d11a7b56f294043aa72cd359b74950135149eec80a84d702745 \
     --hash=sha256:cc71d2baa139ff3a87b202eef7a25c41993e6807b55ca64f63a921b2a1b80ad0
@@ -215,7 +210,6 @@ packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
     --hash=sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a
     # via
-    #   django-cms
     #   djangocms-versioning
     #   pyproject-api
     #   pytest
@@ -257,10 +251,6 @@ python-discovery==1.9.10 \
     # via
     #   tox
     #   virtualenv
-setuptools==84.2.1 \
-    --hash=sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc \
-    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
-    # via django-cms
 sqlparse==0.6.1 \
     --hash=sha256:3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f \
     --hash=sha256:ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7
@@ -276,10 +266,7 @@ tox==4.67.21 \
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
-    # via
-    #   django-fsm-2
-    #   django-stubs-ext
-    #   tox
+    # via django-stubs-ext
 virtualenv==21.16.0 \
     --hash=sha256:7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc \
     --hash=sha256:99bff8fa0105f9a18ce53d2e5e64c9c5a9014c085df3789634f794e347677623
