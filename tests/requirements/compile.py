@@ -8,30 +8,6 @@ from pathlib import Path
 
 CONFIG_MATRIX = [
     [
-        "python3.10",
-        "Django>=5.2,<6.0",
-        "django-cms>=4.1,<5.0",
-        "py310-django52-cms41.txt",
-    ],
-    [
-        "python3.10",
-        "Django>=5.2,<6.0",
-        "django-cms>=5.0,<5.1.0a1",
-        "py310-django52-cms50.txt",
-    ],
-    [
-        "python3.11",
-        "Django>=5.2,<6.0",
-        "django-cms>=4.1,<5.0",
-        "py311-django52-cms41.txt",
-    ],
-    [
-        "python3.11",
-        "Django>=5.2,<6.0",
-        "django-cms>=5.0,<5.1.0a1",
-        "py311-django52-cms50.txt",
-    ],
-    [
         "python3.12",
         "Django>=5.2,<6.0",
         "django-cms>=4.1,<5.0",
@@ -51,13 +27,13 @@ CONFIG_MATRIX = [
     ],
     [
         "python3.12",
-        "Django==6.0",
+        "Django>=6.0,<6.1",
         "django-cms>=5.0,<5.1.0a1",
         "py312-django60-cms50.txt",
     ],
     [
         "python3.12",
-        "Django==6.0",
+        "Django>=6.0,<6.1",
         "django-cms==5.1.0a1",
         "py312-django60-cms51alpha1.txt",
     ],
@@ -75,15 +51,39 @@ CONFIG_MATRIX = [
     ],
     [
         "python3.13",
-        "Django==6.0",
+        "Django>=6.0,<6.1",
         "django-cms>=5.0,<5.1.0a1",
         "py313-django60-cms50.txt",
     ],
     [
         "python3.13",
-        "Django==6.0",
+        "Django>=6.0,<6.1",
         "django-cms==5.1.0a1",
         "py313-django60-cms51alpha1.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=5.2,<6.0",
+        "django-cms>=5.0,<5.1.0a1",
+        "py314-django52-cms50.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=5.2,<6.0",
+        "django-cms==5.1.0a1",
+        "py314-django52-cms51alpha1.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=6.0,<6.1",
+        "django-cms>=5.0,<5.1.0a1",
+        "py314-django60-cms50.txt",
+    ],
+    [
+        "python3.14",
+        "Django>=6.0,<6.1",
+        "django-cms==5.1.0a1",
+        "py314-django60-cms51alpha1.txt",
     ],
     [
         "python3.15",
@@ -99,13 +99,13 @@ CONFIG_MATRIX = [
     ],
     [
         "python3.15",
-        "Django==6.0",
+        "Django>=6.0,<6.1",
         "django-cms>=5.0,<5.1.0a1",
         "py315-django60-cms50.txt",
     ],
     [
         "python3.15",
-        "Django==6.0",
+        "Django>=6.0,<6.1",
         "django-cms==5.1.0a1",
         "py315-django60-cms51alpha1.txt",
     ],
@@ -113,32 +113,28 @@ CONFIG_MATRIX = [
 
 if __name__ == "__main__":
     os.chdir(Path(__file__).parent)
-    os.environ["CUSTOM_COMPILE_COMMAND"] = "requirements/compile.py"
-    os.environ["PIP_REQUIRE_VIRTUALENV"] = "0"
     common_args = [
-        "-m",
-        "piptools",
+        "uv",
+        "pip",
         "compile",
+        "requirements.in",
         "--generate-hashes",
-        "--allow-unsafe",
+        "--custom-compile-command",
+        "python tests/requirements/compile.py" + (" " + " ".join(sys.argv[1:]) if sys.argv[1:] else ""),
         *sys.argv[1:],
     ]
 
-    for req in CONFIG_MATRIX:
+    for python, django, cms, filename in CONFIG_MATRIX:
         cmd = [
-            req[0],
             *common_args,
+            "--python-version",
+            python.removeprefix("python"),
             "--upgrade-package",
-            req[1],
+            django,
             "--upgrade-package",
-            req[2],
+            cms,
             "--output-file",
-            req[3],
+            filename,
         ]
-        print(" ".join(cmd))
-        output = subprocess.run(
-            cmd,
-            check=True,
-            capture_output=True,
-        )
-        print(output.stderr.decode("utf-8"))
+        print(" ".join(cmd), flush=True)
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
