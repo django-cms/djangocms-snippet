@@ -155,9 +155,9 @@ django-classy-tags==4.1.0 \
     # via
     #   django-cms
     #   django-sekizai
-django-cms==5.1.0a1 \
-    --hash=sha256:1ba02cef54384a1ff3bc7bec4bb6ee22a6c997669545b5f29b3107bdcf418ef4 \
-    --hash=sha256:f1702344b493ea817556730856552a9ce9d04c3cc2122c039a54f0c94e9bbff4
+django-cms==5.1.3 \
+    --hash=sha256:80c50fc44cffa2cae28f4b8d841b7f48bd5ded9c88e493096b6e2235ba94d3ca \
+    --hash=sha256:acf31919aab389d2bea253efa97a901bf55e96046a252f23a7a742e495848a5e
     # via
     #   -r requirements.in
     #   djangocms-versioning
