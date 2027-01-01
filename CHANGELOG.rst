@@ -2,6 +2,14 @@
 Changelog
 =========
 
+5.0.3 (2027-01-01)
+==================
+
+* fix (security): The snippet preview endpoint in the admin now requires the view or change permission
+  for snippets. Previously, any staff user could read snippets through the preview URL. Reported by
+  Ugur Celik (@ucsurf).
+
+
 5.0.2 (2025-09-03)
 ==================
 
