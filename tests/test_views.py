@@ -38,3 +38,36 @@ class PreviewViewTestCase(CMSTestCase):
             response = self.client.get(preview_url)
 
         self.assertEqual(response.status_code, 302)
+
+    def test_preview_requires_view_or_change_permission(self):
+        """
+        Staff users without view or change permission for snippets must not be able to read a snippet
+        through the preview endpoint
+        """
+        preview_url = admin_reverse(
+            "djangocms_snippet_snippet_preview",
+            kwargs={"snippet_id": self.snippet.id},
+        )
+        staff_user = self.get_staff_user_with_no_permissions()
+
+        with self.login_user_context(staff_user):
+            response = self.client.get(preview_url)
+
+        self.assertEqual(response.status_code, 403)
+
+    def test_preview_allowed_with_view_permission(self):
+        """
+        Staff users with only the view permission can use the preview endpoint
+        """
+        preview_url = admin_reverse(
+            "djangocms_snippet_snippet_preview",
+            kwargs={"snippet_id": self.snippet.id},
+        )
+        staff_user = self.get_staff_user_with_no_permissions()
+        self.add_permission(staff_user, "view_snippet")
+
+        with self.login_user_context(staff_user):
+            response = self.client.get(preview_url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "&lt;h1&gt;Test Title&lt;/h1&gt;")

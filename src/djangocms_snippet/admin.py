@@ -8,6 +8,7 @@ from django.contrib.admin import helpers
 from django.contrib.admin.exceptions import DisallowedModelAdminToField
 from django.contrib.admin.options import IS_POPUP_VAR, TO_FIELD_VAR
 from django.contrib.admin.utils import flatten_fieldsets, unquote
+from django.core.exceptions import PermissionDenied
 from django.db import models
 from django.forms import Textarea
 from django.urls import path
@@ -113,6 +114,10 @@ class SnippetAdmin(*snippet_admin_classes):
         opts = model._meta
 
         obj = self.get_object(request, unquote(str(snippet_id)), to_field)
+
+        # admin_site.admin_view only ensures an active staff user, model permissions need to be checked here
+        if not self.has_view_or_change_permission(request, obj):
+            raise PermissionDenied
 
         if obj is None:
             return self._get_obj_does_not_exist_redirect(request, opts, str(snippet_id))
